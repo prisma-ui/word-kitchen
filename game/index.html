@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Kitchen — spell to order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="kitchen">
+  <header>
+    <h1>Word Kitchen</h1>
+    <p class="tagline">Spell to order — the recipe card is the boss.</p>
+  </header>
+
+  <section class="hud" aria-label="Scoreboard">
+    <div class="stat"><span class="label">Score</span><span id="score" class="value">0</span></div>
+    <div class="stat"><span class="label">Streak</span><span id="streak" class="value">—</span></div>
+    <div class="stat"><span class="label">Time</span><span id="time" class="value">1:30</span></div>
+    <div class="stat"><span class="label">Dishes</span><span id="words-count" class="value">0</span></div>
+  </section>
+
+  <section class="recipe" aria-label="Current order">
+    <span class="recipe-label">Order up!</span>
+    <p id="recipe-text">—</p>
+    <button id="skip-btn" type="button" title="Ask for a different order">Skip order ↻</button>
+  </section>
+
+  <section class="wordbar" aria-label="Your word">
+    <p id="current-word" aria-live="polite">Trace letters on the grid…</p>
+    <div class="word-actions">
+      <button id="undo-btn" type="button">Undo</button>
+      <button id="cook-btn" type="button" class="cook">COOK</button>
+    </div>
+  </section>
+
+  <p id="message" class="message info" aria-live="polite"></p>
+
+  <div id="grid" class="grid" role="grid" tabindex="0" aria-label="Letter grid"></div>
+
+  <section class="cooked" aria-label="Dishes cooked">
+    <h2>Plated dishes</h2>
+    <ul id="cooked-list"></ul>
+  </section>
+
+  <footer>
+    <button id="how-btn" type="button">How to play</button>
+    <div id="howto" class="hidden">
+      <p><strong>The twist:</strong> any word is not enough — you must cook
+      exactly what the recipe card orders: a 5-letter word, an animal,
+      a word ending in -ING, a word with a double letter, and more.</p>
+      <p><strong>How:</strong> click letters next to each other (including
+      diagonally) to trace a word, then press COOK or Enter. Used tiles
+      vanish and fresh letters fall in. A wrong word, or a word that is
+      not what was ordered, costs 5 points and breaks your streak.</p>
+      <p><strong>Scoring:</strong> a word scores its length squared × 10,
+      times a streak multiplier up to ×3. One round lasts 90 seconds.</p>
+      <p><strong>Keys:</strong> type letters to pick tiles, Backspace
+      undoes, Enter cooks, Esc clears.</p>
+    </div>
+    <p class="fine">Word Kitchen — 2,211 words in the kitchen's book.
+    Plays entirely offline; nothing leaves your browser.</p>
+  </footer>
+
+  <div id="start-overlay" class="overlay">
+    <div class="overlay-card">
+      <h2>Word Kitchen</h2>
+      <p class="overlay-tag">Spell to order.</p>
+      <p>The recipe card orders a kind of word — an animal, a 5-letter
+      word, a word ending in -ING. Trace it on the letter grid and
+      press COOK before the 90-second round ends. Wrong dish? −5 points.</p>
+      <p class="overlay-rules">Click next-door letters (diagonals count) •
+      Enter cooks • Streaks multiply your score up to ×3</p>
+      <button id="start-btn" type="button" class="big">Start cooking</button>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>Time! The kitchen closes.</h2>
+      <p class="final-line">Final score: <strong id="final-score">0</strong></p>
+      <ul class="final-stats">
+        <li>Dishes cooked: <strong id="final-words">0</strong></li>
+        <li>Best dish: <strong id="final-best">—</strong></li>
+        <li>Longest streak: <strong id="final-streak">0</strong></li>
+      </ul>
+      <button id="again-btn" type="button" class="big">Cook again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
